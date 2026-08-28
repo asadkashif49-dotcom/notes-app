@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App - Capture Your Ideas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-left">
+          <div class="app-icon">📝</div>
+          <h1 class="app-title">NoteVault</h1>
+        </div>
+        <div class="header-right">
+          <div class="search-box">
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Search notes..." 
+              class="search-input"
+            >
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </div>
+          <button id="themeToggle" class="theme-btn" title="Toggle dark mode">🌙</button>
+          <button id="syncBtn" class="sync-btn" title="Sync with server">⟳</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <button id="newNoteBtn" class="btn btn-primary btn-full">
+            <span>+ New Note</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Categories</h3>
+          <div class="categories-list">
+            <button class="category-btn active" data-category="all">
+              <span class="category-icon">📌</span>
+              <span>All Notes</span>
+              <span class="count" id="allCount">0</span>
+            </button>
+            <button class="category-btn" data-category="work">
+              <span class="category-icon">💼</span>
+              <span>Work</span>
+              <span class="count" id="workCount">0</span>
+            </button>
+            <button class="category-btn" data-category="personal">
+              <span class="category-icon">👤</span>
+              <span>Personal</span>
+              <span class="count" id="personalCount">0</span>
+            </button>
+            <button class="category-btn" data-category="ideas">
+              <span class="category-icon">💡</span>
+              <span>Ideas</span>
+              <span class="count" id="ideasCount">0</span>
+            </button>
+            <button class="category-btn" data-category="todo">
+              <span class="category-icon">✓</span>
+              <span>Todo</span>
+              <span class="count" id="todoCount">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Views</h3>
+          <div class="view-list">
+            <button class="view-btn" id="gridViewBtn" title="Grid view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </button>
+            <button class="view-btn active" id="listViewBtn" title="List view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">Tools</h3>
+          <button id="exportBtn" class="sidebar-btn">
+            <span>📥</span> Export Notes
+          </button>
+          <button id="importBtn" class="sidebar-btn">
+            <span>📤</span> Import Notes
+          </button>
+          <button id="clearBtn" class="sidebar-btn danger">
+            <span>🗑️</span> Clear All
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">📝</div>
+          <h2>No notes yet</h2>
+          <p>Create your first note to get started</p>
+          <button id="emptyNewBtn" class="btn btn-primary">Create Note</button>
+        </div>
+
+        <!-- Notes Grid/List -->
+        <div id="notesContainer" class="notes-container notes-list"></div>
+      </main>
+
+      <!-- Note Editor Panel -->
+      <aside class="note-editor" id="noteEditor">
+        <div class="editor-header">
+          <h2>New Note</h2>
+          <button id="closeEditorBtn" class="close-btn">✕</button>
+        </div>
+
+        <div class="editor-content">
+          <input 
+            type="text" 
+            id="noteTitle" 
+            placeholder="Note title..." 
+            class="editor-title"
+          >
+
+          <div class="editor-tags">
+            <div class="tag-input-wrapper">
+              <input 
+                type="text" 
+                id="tagInput" 
+                placeholder="Add tags (comma separated)..." 
+                class="tag-input"
+              >
+              <button id="addTagBtn" class="tag-btn">+ Tag</button>
+            </div>
+            <div id="tagsList" class="tags-list"></div>
+          </div>
+
+          <select id="noteCategory" class="editor-category">
+            <option value="personal">Personal</option>
+            <option value="work">Work</option>
+            <option value="ideas">Ideas</option>
+            <option value="todo">Todo</option>
+          </select>
+
+          <textarea 
+            id="noteContent" 
+            placeholder="Start typing..." 
+            class="editor-textarea"
+          ></textarea>
+
+          <div class="editor-footer">
+            <span id="wordCount" class="word-count">0 words</span>
+            <div class="editor-actions">
+              <button id="deleteNoteBtn" class="btn btn-danger" style="display: none;">Delete</button>
+              <button id="saveNoteBtn" class="btn btn-success">Save Note</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Modal for confirmation -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Confirm</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-buttons">
+        <button id="modalCancel" class="btn btn-secondary">Cancel</button>
+        <button id="modalConfirm" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

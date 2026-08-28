@@ -1,0 +1,30 @@
+{
+  "name": "notevault",
+  "version": "1.0.0",
+  "description": "A modern note-taking application with API integration, dark mode, and smart organization",
+  "main": "app.js",
+  "keywords": [
+    "notes",
+    "note-taking",
+    "productivity",
+    "app",
+    "javascript",
+    "vanilla-js",
+    "localStorage",
+    "api",
+    "dark-mode"
+  ],
+  "author": "Asad Kashif",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asadkashif49-dotcom/notes-app.git"
+  },
+  "scripts": {
+    "start": "open index.html",
+    "dev": "python3 -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
